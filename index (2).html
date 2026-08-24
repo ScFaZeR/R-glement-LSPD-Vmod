@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Règlement LSPD - Vmod Roleplay</title>
+    <style>
+        :root {
+            --bg-dark: #080d1a;
+            --bg-card: #0f172a;
+            --bg-card-hover: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-light-blue: #38bdf8;
+            --accent-gold: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --border-glow: #3b82f6;
+            --badge-bg: rgba(37, 99, 235, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Top Bar Siren Accent */
+        .siren-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #ef4444 0%, #3b82f6 50%, #ef4444 100%);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(180deg, #0b1329 0%, #080d1a 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 50px 20px 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lspd-badge-svg {
+            width: 110px;
+            height: 110px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.4));
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--accent-light-blue);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .official-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+        }
+
+        /* Search & Controls */
+        .controls-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            position: sticky;
+            top: 4px;
+            z-index: 900;
+            background: rgba(8, 13, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            scrollbar-width: thin;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--accent-blue);
+            color: #fff;
+            border-color: var(--accent-blue);
+        }
+
+        /* Highlight Grid Banner */
+        .quick-highlights {
+            max-width: 1100px;
+            margin: 25px auto 10px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-blue);
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .highlight-card.alert {
+            border-left-color: var(--accent-red);
+        }
+
+        .highlight-card.warning {
+            border-left-color: var(--accent-gold);
+        }
+
+        .highlight-icon {
+            font-size: 1.8rem;
+        }
+
+        .highlight-text h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .highlight-text p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Rules Container */
+        .rules-container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 25px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            scroll-margin-top: 140px;
+        }
+
+        .rule-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .rule-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 12px;
+        }
+
+        .rule-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rule-number {
+            background: var(--badge-bg);
+            color: var(--accent-light-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .rule-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .rule-body {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+        }
+
+        .rule-body p {
+            margin-bottom: 12px;
+        }
+
+        .rule-list {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        .rule-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .rule-list.prohibited li::before {
+            content: "❌";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 0.85rem;
+        }
+
+        .rule-list.allowed li::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 0.85rem;
+        }
+
+        .rule-list.bullet li::before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            top: 0;
+            color: var(--accent-light-blue);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .alert-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--accent-red);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #fca5a5;
+            font-size: 0.92rem;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--accent-gold);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #fde047;
+            font-size: 0.92rem;
+        }
+
+        .priority-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .priority-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .priority-rank {
+            background: var(--accent-blue);
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        /* Floating Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--accent-blue);
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.6rem; }
+            .subtitle { font-size: 0.95rem; }
+            .rule-card { padding: 18px; }
+            .controls-wrapper { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Siren Top Line -->
+    <div class="siren-bar"></div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <!-- Custom SVG LSPD Shield Badge -->
+            <svg class="lspd-badge-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer Gold Shield Frame -->
+                <path d="M100 10 L185 45 V115 C185 170 145 215 100 230 C55 215 15 170 15 115 V45 L100 10 Z" fill="#0b172a" stroke="#d4af37" stroke-width="6"/>
+                <path d="M100 18 L175 49 V112 C175 162 139 203 100 218 C61 203 25 162 25 112 V49 L100 18 Z" fill="#0f1c38" stroke="#1d4ed8" stroke-width="2"/>
+                <!-- Inner Blue Shield -->
+                <path d="M100 26 L165 54 V110 C165 154 133 191 100 204 C67 191 35 154 35 110 V54 L100 26 Z" fill="#1e3a8a"/>
+                <!-- Star Crest -->
+                <polygon points="100,50 112,85 148,85 119,106 130,140 100,119 70,140 81,106 52,85 88,85" fill="#f59e0b" stroke="#fff" stroke-width="1"/>
+                <!-- Text Banner -->
+                <rect x="40" y="145" width="120" height="25" rx="4" fill="#020617" stroke="#d4af37" stroke-width="1.5"/>
+                <text x="100" y="162" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#ffffff" text-anchor="middle" letter-spacing="2">L S P D</text>
+                <!-- Subtitle Text -->
+                <text x="100" y="182" font-family="Arial, sans-serif" font-weight="700" font-size="8" fill="#93c5fd" text-anchor="middle" letter-spacing="1">POLICE DEPT.</text>
+            </svg>
+
+            <h1>LOS SANTOS POLICE DEPARTMENT</h1>
+            <div class="subtitle">Règlement Officiel de la Police — Vmod RP</div>
+            <div class="official-tag">
+                <span>🚔</span> CODE DE CONDUITE & PROTOCOLES DE SERVICE
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Highlights Bar -->
+    <div class="quick-highlights">
+        <div class="highlight-card alert">
+            <div class="highlight-icon">⏱️</div>
+            <div class="highlight-text">
+                <h4>Prison Maximum</h4>
+                <p>10 Minutes Max</p>
+            </div>
+        </div>
+        <div class="highlight-card warning">
+            <div class="highlight-icon">⚡</div>
+            <div class="highlight-text">
+                <h4>Taser en Fuite</h4>
+                <p>3 Sommations requis</p>
+            </div>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-icon">🔫</div>
+            <div class="highlight-text">
+                <h4>Arme à Feu</h4>
+                <p>Ultime Recours</p>
+            </div>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-icon">🗣️</div>
+            <div class="highlight-text">
+                <h4>Communication</h4>
+                <p>Outil N°1 du Policier</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls / Search & Category Filters -->
+    <div class="controls-wrapper">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Rechercher une règle, un mot-clé (ex: taser, prison, PIT, arme, sommation)...">
+        </div>
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterCategory('all')">Toutes les Lois</button>
+            <button class="tab-btn" onclick="filterCategory('armes')">🔫 Armes & Taser</button>
+            <button class="tab-btn" onclick="filterCategory('procedures')">📋 Procédures & Arrestations</button>
+            <button class="tab-btn" onclick="filterCategory('comportement')">⚖️ Comportement & Hiérarchie</button>
+            <button class="tab-btn" onclick="filterCategory('vehicules')">🚘 Véhicules & PIT</button>
+        </div>
+    </div>
+
+    <!-- Rules Container -->
+    <div class="rules-container" id="rulesContainer">
+
+        <!-- Rule 1 -->
+        <div class="rule-card" data-category="comportement" data-keywords="comportement general calme respectueux pro insulte provocation toxique abus autorite troll hiérarchie">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#01</span>
+                    <h2 class="rule-title">1. COMPORTEMENT GÉNÉRAL</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>Un policier doit rester calme, respectueux et professionnel envers les citoyens, suspects et collègues.</p>
+                <ul class="rule-list prohibited">
+                    <li>Provocations et insultes gratuites</li>
+                    <li>Comportements toxiques</li>
+                    <li>Abus d’autorité</li>
+                    <li>Troll en service</li>
+                    <li>Utilisation de ses fonctions pour régler un problème personnel</li>
+                </ul>
+                <p>Les policiers doivent privilégier le dialogue lorsqu’une situation peut être réglée sans violence.</p>
+                <div class="warning-box">
+                    <strong>Respect de la hiérarchie :</strong> La hiérarchie doit être respectée en toutes circonstances.
+                </div>
+            </div>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="rule-card" data-category="armes" data-keywords="usage armes a feu tirer fuite insulte menace arret neutralise dernier recours">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#02</span>
+                    <h2 class="rule-title">2. USAGE DES ARMES À FEU</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>L’utilisation d’une arme à feu doit rester exceptionnelle. <strong>Votre arme est un dernier recours.</strong></p>
+                <div class="alert-box">
+                    ⚠️ <strong>Il est strictement interdit de tirer sans raison.</strong>
+                </div>
+                <p><strong>Vous ne devez pas ouvrir le feu uniquement parce qu’un suspect :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>Prend la fuite</li>
+                    <li>Refuse de vous écouter</li>
+                    <li>Vous insulte</li>
+                    <li>Refuse de sortir de son véhicule</li>
+                    <li>Conduit dangereusement</li>
+                    <li>Possède une arme sans l’avoir utilisée</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Vous pouvez ouvrir le feu lorsqu’il existe une menace immédiate et sérieuse, notamment si :</strong></p>
+                <ul class="rule-list allowed">
+                    <li>Un individu vous tire dessus</li>
+                    <li>Un individu menace directement un policier ou un civil avec une arme</li>
+                    <li>Un véhicule est volontairement utilisé comme arme</li>
+                    <li>La vie d’un policier ou d’un civil est directement menacée</li>
+                </ul>
+                <div class="alert-box" style="margin-top: 15px;">
+                    🛑 <strong>Dès que la menace est neutralisée, vous devez ARRÊTER DE TIRER.</strong> Il est interdit de continuer à tirer sur un suspect au sol ou de vider son chargeur inutilement.
+                </div>
+            </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="rule-card" data-category="armes comportement" data-keywords="tirs entre policiers troll duel taser collegues freekill sanction exclusion">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#03</span>
+                    <h2 class="rule-title">3. TIRS ENTRE POLICIERS / TROLL</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>Il est strictement interdit de tirer volontairement sur un autre policier sans raison RP sérieuse.</p>
+                <p><strong>Il est également interdit de :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>Tirer sur un collègue pour plaisanter</li>
+                    <li>Faire des duels entre policiers</li>
+                    <li>Tirer à côté d’un collègue pour lui faire peur</li>
+                    <li>Taser un collègue pour troll</li>
+                    <li>Tirer volontairement sur un collègue pendant une intervention</li>
+                </ul>
+                <div class="alert-box">
+                    ⚠️ <strong>Les armes de service ne sont pas des jouets.</strong> Tout tir volontaire sur un autre policier sans raison RP pourra être considéré comme du <em>Free Kill / Troll</em> et entraîner une sanction staff ainsi qu’une exclusion de la Police.
+                </div>
+            </div>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="rule-card" data-category="armes procedures" data-keywords="sommations taser fuite a pied force maitrise plaisanter">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#04</span>
+                    <h2 class="rule-title">4. SOMMATIONS & TASER</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>Lorsque la situation le permet, des sommations doivent être effectuées avant d’utiliser la force.</p>
+                <p>Le taser doit être privilégié lorsqu’une arme létale n’est pas nécessaire.</p>
+                <div class="warning-box">
+                    🏃 <strong>Fuite à pied :</strong> Le taser peut être utilisé après <strong>3 sommations</strong>.
+                </div>
+                <p><strong>Il est interdit :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>De taser quelqu’un pour plaisanter</li>
+                    <li>De provoquer un joueur avec le taser</li>
+                    <li>De taser plusieurs fois une personne déjà maîtrisée</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Rule 5 -->
+        <div class="rule-card" data-category="procedures" data-keywords="controles interpellations raison rp documents fouille saisie commissariat">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#05</span>
+                    <h2 class="rule-title">5. CONTRÔLES & INTERPELLATIONS</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>Tout contrôle doit avoir une raison RP cohérente.</p>
+                <p><strong>Lors d’un contrôle :</strong></p>
+                <ul class="rule-list bullet">
+                    <li>Expliquez la raison du contrôle</li>
+                    <li>Demandez les documents nécessaires</li>
+                    <li>Effectuez les vérifications</li>
+                </ul>
+                <div class="alert-box">
+                    ❌ Il est interdit de fouiller un joueur ou son véhicule sans justification RP valable.
+                </div>
+                <p><strong>Lors d’une interpellation :</strong></p>
+                <ul class="rule-list bullet">
+                    <li>Annoncez l’interpellation</li>
+                    <li>Procédez à la fouille</li>
+                    <li>Saisissez uniquement ce qui peut légalement être saisi</li>
+                    <li>Expliquez les infractions</li>
+                    <li>Conduisez le suspect au commissariat si nécessaire</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Rule 6 -->
+        <div class="rule-card" data-category="procedures" data-keywords="menottes liberer intervention plaisanter">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#06</span>
+                    <h2 class="rule-title">6. MENOTTES</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>Les menottes doivent uniquement être utilisées lorsqu’elles sont nécessaires.</p>
+                <p><strong>Il est interdit :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>De menotter quelqu’un pour plaisanter</li>
+                    <li>De laisser inutilement un joueur menotté</li>
+                    <li>De menotter toutes les personnes présentes sans raison</li>
+                </ul>
+                <div class="warning-box">
+                    💡 Une personne qui n’est plus concernée par une intervention doit être libérée immédiatement.
+                </div>
+            </div>
+        </div>
+
+        <!-- Rule 7 -->
+        <div class="rule-card" data-category="comportement" data-keywords="reglement radio courte claire pro crier musique monopoliser">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#07</span>
+                    <h2 class="rule-title">7. RÈGLEMENT RADIO</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>La radio doit rester <strong>courte, claire et professionnelle</strong>.</p>
+                <p><strong>Il est interdit de :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>Raconter sa vie</li>
+                    <li>Crier inutilement</li>
+                    <li>Mettre de la musique</li>
+                    <li>Troll sur la fréquence</li>
+                    <li>Couper constamment les autres</li>
+                    <li>Monopoliser la fréquence</li>
+                </ul>
+                <p style="margin-top: 10px;">Lors d’une intervention importante, les communications inutiles doivent être strictement limitées.</p>
+            </div>
+        </div>
+
+        <!-- Rule 8 -->
+        <div class="rule-card" data-category="vehicules" data-keywords="courses poursuites pit position direction accident station service refus obtemperer">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#08</span>
+                    <h2 class="rule-title">8. COURSES-POURSUITES & PIT</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p><strong>Pendant une poursuite :</strong></p>
+                <ul class="rule-list bullet">
+                    <li>Communiquez la position et la direction</li>
+                    <li>Gardez une conduite cohérente</li>
+                    <li>Évitez les accidents inutiles</li>
+                    <li>Laissez de l’espace entre les véhicules</li>
+                    <li>Ne cherchez pas systématiquement à détruire le véhicule du suspect</li>
+                </ul>
+                <div class="alert-box">
+                    ⚠️ <strong>Un refus d’obtempérer ne donne pas automatiquement l’autorisation de tirer.</strong>
+                </div>
+                <p><strong>Règlement PIT (Manoeuvre d'interception) :</strong> Le PIT doit rester cohérent.</p>
+                <p><strong>Il est interdit de PIT :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>Dans une foule</li>
+                    <li>À une vitesse extrêmement dangereuse</li>
+                    <li>Devant une station-service</li>
+                    <li>Dans une zone présentant un danger important</li>
+                    <li>Uniquement pour provoquer un accident</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Rule 9 -->
+        <div class="rule-card" data-category="procedures" data-keywords="braquages negociations otages negociateur perimetre intervention armee">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#09</span>
+                    <h2 class="rule-title">9. BRAQUAGES & NÉGOCIATIONS</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p><strong>Lors d’un braquage :</strong></p>
+                <ul class="rule-list bullet">
+                    <li>Sécurisez le périmètre</li>
+                    <li>Identifiez les suspects</li>
+                    <li>Identifiez les armes</li>
+                    <li>Repérez les otages</li>
+                    <li>Désignez si possible un négociateur</li>
+                </ul>
+                <div class="warning-box">
+                    🤝 <strong>La négociation doit être privilégiée lorsque cela est possible.</strong>
+                </div>
+                <p>Lorsqu’un négociateur est désigné, les autres policiers doivent éviter d’intervenir inutilement dans la discussion.</p>
+                <p style="margin-top: 10px;">Une intervention armée doit toujours avoir une raison RP sérieuse.</p>
+            </div>
+        </div>
+
+        <!-- Rule 10 -->
+        <div class="rule-card" data-category="procedures" data-keywords="prison 10 minutes maximum amendes saisies procedure enerve trainer">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#10</span>
+                    <h2 class="rule-title">10. PRISON</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <div class="alert-box" style="font-size: 1.1rem; text-align: center; font-weight: 800;">
+                    ⏱️ 10 MINUTES MAXIMUM
+                </div>
+                <p>Un joueur ne peut <strong>jamais recevoir plus de 10 minutes de prison</strong>, même s’il cumule plusieurs infractions.</p>
+                <p>Les policiers doivent également utiliser :</p>
+                <ul class="rule-list allowed">
+                    <li>Les amendes</li>
+                    <li>Les saisies</li>
+                    <li>Les procédures RP</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Il est interdit :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>D’ajouter des minutes parce qu’un joueur vous énerve</li>
+                    <li>D’envoyer quelqu’un en prison sans expliquer ses infractions</li>
+                    <li>De faire volontairement traîner une arrestation</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Rule 11 -->
+        <div class="rule-card" data-category="comportement" data-keywords="hierarchie superieurs commandement desaccords ordres">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#11</span>
+                    <h2 class="rule-title">11. HIÉRARCHIE</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>Les agents doivent respecter les décisions de leurs supérieurs.</p>
+                <p>Lors d’une intervention importante, une personne doit prendre le commandement afin d’éviter plusieurs ordres contradictoires.</p>
+                <div class="warning-box">
+                    🤫 <strong>Gestion des conflits :</strong> Les désaccords entre policiers doivent être réglés après l’intervention, et non devant les citoyens ou suspects.
+                </div>
+            </div>
+        </div>
+
+        <!-- Rule 12 -->
+        <div class="rule-card" data-category="vehicules" data-keywords="vehicules de service cascades auto tamponneuses gyrophares sirenes abandonner">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#12</span>
+                    <h2 class="rule-title">12. VÉHICULES DE SERVICE</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>Les véhicules de Police doivent être utilisés sérieusement.</p>
+                <p><strong>Il est interdit :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>De faire des cascades inutilement</li>
+                    <li>De conduire volontairement n’importe comment</li>
+                    <li>D’utiliser les véhicules comme auto-tamponneuses</li>
+                    <li>D’abandonner des véhicules partout en ville</li>
+                </ul>
+                <p style="margin-top: 10px;">🚨 <strong>Gyros & Sirènes :</strong> Les gyrophares et sirènes doivent uniquement être utilisés lorsqu’ils sont nécessaires.</p>
+            </div>
+        </div>
+
+        <!-- Rule 13 -->
+        <div class="rule-card" data-category="comportement procedures" data-keywords="fair play abus gagner scene arrestations sans raison fausses accusations hrp">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#13</span>
+                    <h2 class="rule-title">13. FAIR-PLAY & ABUS</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p><strong>Être policier ne signifie pas devoir gagner toutes les scènes.</strong></p>
+                <p>Vous devez accepter :</p>
+                <ul class="rule-list allowed">
+                    <li>Qu’un suspect puisse s’échapper</li>
+                    <li>Qu’une opération puisse échouer</li>
+                    <li>Qu’un criminel puisse parfois prendre l’avantage</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Sont strictement interdits :</strong></p>
+                <ul class="rule-list prohibited">
+                    <li>Arrestations sans raison</li>
+                    <li>Fausses accusations</li>
+                    <li>Fouilles abusives</li>
+                    <li>Amendes inventées</li>
+                    <li>Abus de taser</li>
+                    <li>Abus d’armes</li>
+                    <li>Utilisation d’informations HRP</li>
+                </ul>
+                <div class="alert-box">
+                    ⚖️ Tout abus pourra entraîner une sanction RP ou une sanction staff.
+                </div>
+            </div>
+        </div>
+
+        <!-- Rule 14 -->
+        <div class="rule-card" data-category="procedures" data-keywords="suspect blesse ems soins desarmer mourir">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#14</span>
+                    <h2 class="rule-title">14. SUSPECT BLESSÉ</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p>Si un suspect est gravement blessé :</p>
+                <ul class="rule-list bullet">
+                    <li>Sécurisez la zone</li>
+                    <li>Désarmez-le si nécessaire</li>
+                    <li>Contactez les EMS</li>
+                    <li>Laissez les EMS effectuer les soins</li>
+                    <li>Reprenez ensuite la procédure</li>
+                </ul>
+                <div class="alert-box">
+                    🛑 <strong>Il est interdit de laisser volontairement mourir un suspect.</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rule 15 -->
+        <div class="rule-card" data-category="comportement procedures" data-keywords="priorite rappel civils otages collegues interpellation bon rp communication">
+            <div class="rule-header">
+                <div class="rule-title-group">
+                    <span class="rule-number">#15</span>
+                    <h2 class="rule-title">15. PRIORITÉ & RAPPEL</h2>
+                </div>
+            </div>
+            <div class="rule-body">
+                <p><strong>La priorité absolue d’un policier est ordonnée ainsi :</strong></p>
+                <div class="priority-list">
+                    <div class="priority-item">
+                        <span class="priority-rank">1</span>
+                        <span>👥 Les Civils</span>
+                    </div>
+                    <div class="priority-item">
+                        <span class="priority-rank">2</span>
+                        <span>🚶‍♂️ Les Otages</span>
+                    </div>
+                    <div class="priority-item">
+                        <span class="priority-rank">3</span>
+                        <span>🚔 Ses Collègues</span>
+                    </div>
+                    <div class="priority-item">
+                        <span class="priority-rank">4</span>
+                        <span>🎯 Interpellation du Suspect</span>
+                    </div>
+                </div>
+                <p style="margin-top: 15px;">Une arrestation ne justifie pas de mettre inutilement plusieurs vies en danger.</p>
+                <div class="warning-box" style="margin-top: 15px; font-size: 1rem;">
+                    🎯 <strong>Votre objectif est de créer du bon RP, pas de gagner toutes les scènes.</strong><br>
+                    🔫 Votre arme n’est pas votre premier outil.<br>
+                    🗣️ <strong>Votre premier outil reste votre communication.</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- No Results Placeholder -->
+    <div class="no-results" id="noResults">
+        <h3>Aucun article ne correspond à votre recherche.</h3>
+        <p>Essayez avec d'autres termes comme <em>"taser"</em>, <em>"prison"</em>, <em>"PIT"</em>, ou <em>"arme"</em>.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">LOS SANTOS POLICE DEPARTMENT — VMOD ROLEPLAY</div>
+        <p>Document officiel à destination de l'ensemble des effectifs de police.</p>
+        <p style="margin-top: 5px; color: #64748b;">Dernière mise à jour : 2026</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">⬆</button>
+
+    <script>
+        // Search Filter
+        const searchInput = document.getElementById('searchInput');
+        const ruleCards = document.querySelectorAll('.rule-card');
+        const noResults = document.getElementById('noResults');
+        let currentCategory = 'all';
+
+        searchInput.addEventListener('input', filterRules);
+
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            filterRules();
+        }
+
+        function filterRules() {
+            const query = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            ruleCards.forEach(card => {
+                const keywords = card.getAttribute('data-keywords').toLowerCase();
+                const textContent = card.textContent.toLowerCase();
+                const categories = card.getAttribute('data-category').split(' ');
+
+                const matchesQuery = query === '' || keywords.includes(query) || textContent.includes(query);
+                const matchesCategory = currentCategory === 'all' || categories.includes(currentCategory);
+
+                if (matchesQuery && matchesCategory) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+
+        // Back to top button visibility
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
